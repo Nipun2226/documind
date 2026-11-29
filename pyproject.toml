@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[project]
+name = "documind"
+version = "1.0.0"
+description = "A local-first document search and grounded Q&A assistant"
+requires-python = ">=3.10"
+license = {text = "MIT"}
