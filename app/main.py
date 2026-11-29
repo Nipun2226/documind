@@ -83,7 +83,7 @@ def startup() -> None:
 
 
 def split_text(text: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
-    cleaned = re.sub(r"\\s+", " ", text).strip()
+    cleaned = re.sub(r"\s+", " ", text).strip()
     if not cleaned:
         return []
     chunks: list[str] = []
@@ -156,7 +156,7 @@ def row_to_source(row: sqlite3.Row) -> dict:
 
 
 def search_chunks(query: str, limit: int = 5) -> list[dict]:
-    terms = re.findall(r"[\\w-]+", query.lower())
+    terms = re.findall(r"[\w-]+", query.lower())
     if not terms:
         return []
     safe_query = " OR ".join('"' + term.replace('"', '""') + '"' for term in terms[:12])
